@@ -1,3 +1,7 @@
+html {
+	color-scheme: light dark;
+}
+
 main {
   padding-left: 300px;
 }
@@ -43,7 +47,7 @@ nav ul.right {
 }
 
 li.channel.activity {
-  background-color: rgba(255,177,0,0.25);
+  background-color: light-dark(rgba(255,177,0,0.25), rgba(126, 96, 29, 0.25));
 }
 
 li.channel.current {
@@ -90,7 +94,7 @@ h2 {
     color: #bbb;
   }
   .msg-wiki, .msg-wiki .text a, .msg-wiki a.author {
-    color: #7e3db4;
+    color: light-dark(#7e3db4, #ffc06d);
   }
   .msg-wiki .text a {
     font-weight: bold;
@@ -105,12 +109,9 @@ h2 {
     color: #2087e1;
   }
   a {
-    color: #222299;
+    color: light-dark(#229, #ffc06d);
     overflow-wrap: break-word;
     word-wrap: break-word;
-  }
-  .nick, a.author {
-    color: #a13d3d;
   }
   .msg-twitter a.author {
     color: #2087e1;
@@ -174,7 +175,7 @@ h2 {
   }
   
   .line:hover {
-      background-color: #fffdeb;
+      background-color: light-dark(#fffdeb, #393939);
   }
   
   .featured {
@@ -199,7 +200,7 @@ h2 {
 
 .daymark {
   font-size: 1.2em;
-  border-top: 2px #ccc solid;
+  border-top: 2px light-dark(#ccc, #8a8a8a) solid;
 }
 .daymark .tz {
   color: #888;
@@ -247,12 +248,15 @@ h2 {
 
 
 #chat-footer { 
-  border-top: 1px #ddd solid;
+  border-top: 1px light-dark(#ddd, #8a8a8a) solid;
   
-  background: #fafafa; /* Old browsers */
-  background: -moz-linear-gradient(top, #ffffff, #f2f2f2); /* FF3.6-15 */
-  background: -webkit-linear-gradient(top, #ffffff, #f2f2f2); /* Chrome10-25,Safari5.1-6 */
-  background: linear-gradient(to bottom, #e9e9e9, #f2f2f2); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+  /* background: #fafafa; /* Old browsers */
+  /* background: -moz-linear-gradient(top, #ffffff, #f2f2f2); /* FF3.6-15 */
+  /* background: -webkit-linear-gradient(top, #ffffff, #f2f2f2); /* Chrome10-25,Safari5.1-6 */
+  /* background: linear-gradient(to bottom, #e9e9e9, #f2f2f2); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+
+  background: light-dark(linear-gradient(to bottom, #e9e9e9, #f2f2f2), linear-gradient(to bottom, #363636, #2e2e2e));
+  color: light-dark(black, white);
 
   padding-top: 10px;
   padding-bottom: 10px;
@@ -260,4 +264,38 @@ h2 {
   position: fixed;
   bottom: 0;
   width: 100%;
+}
+input {
+	color: light-dark(black, white);
+}
+
+.logs .p-name, h2.date, .daymark, li.channel, .side-nav a, .side-nav.fixed a {
+	color: light-dark(black, white);
+}
+#chat_footer a {
+	text-decoration: underline;
+}
+.side-nav {
+	background-color: light-dark(white, black);
+}
+li.channel.current {
+	background-color: light-dark(rgb(227, 227, 227), rgb(62, 62, 62));
+}
+li.channel.current * {
+	color: white;
+}
+li.channel.current a {
+	color: light-dark(black, white);
+}
+.nick, a.author {
+	color: light-dark(#a13d3d, #ffc06d) !important;
+}
+#join_prompt button {
+	background: light-dark(#94dfef, #ffc06d);
+	border: 1px solid light-dark(#94dfef, #ffc06d);
+	color: black;
+}
+select {
+  background-color: initial;
+  color: light-dark(black, white);
 }
